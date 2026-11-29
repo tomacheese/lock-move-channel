@@ -66,15 +66,19 @@ export class UnlockCommand implements BaseCommand {
     server.setLocked(false)
     logger.info(`🔓 Unlocked channel positon: ${guild.name} (${guild.id})`)
 
-    await discord.sendSuccess(interaction, {
-      title: '🔓 ロック解除に成功',
-      description:
-        'チャンネル並び替えのロックを解除しました。\n5分後に自動的に再ロックされます。',
-    })
+    void AutoLockManager.instance.set(guild, discord, interaction)
 
-    const autoLockManager = AutoLockManager.instance
-    ;(async () => {
-      await autoLockManager.set(guild, discord, interaction)
-    })()
+    try {
+      await discord.sendSuccess(interaction, {
+        title: '🔓 ロック解除に成功',
+        description:
+          'チャンネル並び替えのロックを解除しました。\n5分後に自動的に再ロックされます。',
+      })
+    } catch (error) {
+      logger.error(
+        `❌ Failed to send unlock notification: ${guild.name} (${guild.id})`,
+        error as Error
+      )
+    }
   }
 }
