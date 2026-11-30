@@ -9,7 +9,7 @@ import {
  */
 export class PositionLoadManager {
   private static readonly _instance = new PositionLoadManager()
-  private loadController = new Map<string, AbortController>()
+  private loading = new Set<string>()
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   private constructor() {}
@@ -18,49 +18,19 @@ export class PositionLoadManager {
    * Restores the saved channel positions of the given server.
    * Rejects if a restore is already running for it.
    */
-  load(server: LockMoveChannelServer): Promise<ChangedChannelPosition[]> {
-    return new Promise((resolve, reject) => {
-      const id = server.id
-
-      if (
-        this.loadController.has(id) &&
-        !this.loadController.get(id)?.signal.aborted
-      ) {
-        reject(new Error('Already loading.'))
-        return
-      }
-
-      const abortController = new AbortController()
-      this.loadController.set(id, abortController)
-      ;(async () => {
-        try {
-          const changes = await this.run(server)
-          this.loadController.delete(id)
-          resolve(changes)
-        } catch (error) {
-          this.loadController.delete(id)
-          reject(error instanceof Error ? error : new Error(String(error)))
-        }
-      })()
-
-      abortController.signal.addEventListener(
-        'abort',
-        () => {
-          reject(new Error('Aborted.'))
-        },
-        { once: true }
-      )
-    })
-  }
-
-  public cancel(server: LockMoveChannelServer): void {
+  async load(server: LockMoveChannelServer): Promise<ChangedChannelPosition[]> {
     const id = server.id
-    const controller = this.loadController.get(id)
-    if (!controller) {
-      return
+
+    if (this.loading.has(id)) {
+      throw new Error('Already loading.')
     }
-    controller.abort()
-    this.loadController.delete(id)
+
+    this.loading.add(id)
+    try {
+      return await this.run(server)
+    } finally {
+      this.loading.delete(id)
+    }
   }
 
   private async run(
