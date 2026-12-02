@@ -24,20 +24,20 @@ interface PermissionPermission {
 
 export type Permission = UserPermission | RolePermission | PermissionPermission
 
-export abstract class BaseCommand {
+export interface BaseCommand {
   /** Slash subcommand definition */
-  abstract definition(
+  definition(
     guild: BaseGuild
   ): SlashCommandSubcommandBuilder | SlashCommandSubcommandGroupBuilder | null
 
   /** Whether the command is registered for the given guild */
-  abstract conditions(guild: BaseGuild): boolean
+  conditions(guild: BaseGuild): boolean
 
   /** Users, roles or permissions required to run the subcommand. null allows everyone */
-  abstract get permissions(): Permission[] | null
+  readonly permissions: Permission[] | null
 
   /** Subcommand handler */
-  abstract execute(
+  execute(
     discord: Discord,
     interaction: ChatInputCommandInteraction
   ): Promise<void>

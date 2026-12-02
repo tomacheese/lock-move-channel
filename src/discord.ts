@@ -5,6 +5,7 @@ import {
   ChatInputCommandInteraction,
   Client,
   GatewayIntentBits,
+  MessageFlags,
   Partials,
   REST,
   SlashCommandBuilder,
@@ -131,11 +132,10 @@ export class Discord {
   }
 
   async onInteractionCreate(interaction: BaseInteraction) {
-    if (!interaction.isChatInputCommand()) {
-      return
-    }
-
-    if (interaction.command?.name !== 'lock-move-channel') {
+    if (
+      !interaction.isChatInputCommand() ||
+      interaction.command?.name !== 'lock-move-channel'
+    ) {
       return
     }
     const guild = interaction.guild
@@ -178,7 +178,7 @@ export class Discord {
       if (!permissions.every(Boolean)) {
         await interaction.reply({
           content: 'このコマンドを実行する権限がありません。',
-          ephemeral: true,
+          flags: MessageFlags.Ephemeral,
         })
         return
       }
