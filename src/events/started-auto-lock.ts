@@ -13,16 +13,20 @@ export class StartedAutoLockEvent extends BaseDiscordEvent<'ready'> {
     const client = this.discord.getClient()
     const serverIds = LockMoveChannelServer.getServerIds()
     for (const serverId of serverIds) {
-      const guild = await client.guilds.fetch(serverId)
-      const server = new LockMoveChannelServer(guild)
+      try {
+        const guild = await client.guilds.fetch(serverId)
+        const server = new LockMoveChannelServer(guild)
 
-      if (server.isLocked()) {
-        continue
+        if (server.isLocked()) {
+          continue
+        }
+
+        server.setLocked(true)
+        await server.savePositions()
+        logger.info(`✅ Locked: ${guild.name} (${guild.id})`)
+      } catch (error) {
+        logger.error(`❌ Failed to lock guild: ${serverId}`, error as Error)
       }
-
-      server.setLocked(true)
-      await server.savePositions()
-      logger.info(`✅ Locked: ${guild.name} (${guild.id})`)
     }
   }
 }
