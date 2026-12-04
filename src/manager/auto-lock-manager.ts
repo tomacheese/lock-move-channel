@@ -31,7 +31,7 @@ export class AutoLockManager {
       await setTimeout(this.seconds * 1000, null, {
         signal: abortController.signal,
       })
-      this.lockController.delete(id)
+      this.release(id, abortController)
       const server = new LockMoveChannelServer(guild)
       server.setLocked(true)
       try {
@@ -48,20 +48,27 @@ export class AutoLockManager {
       }
     } catch (error) {
       const logger = Logger.configure(this.constructor.name + '.set')
-      logger.error('❌ Auto Lock Error', error as Error)
-
       if ((error as Error).name === 'AbortError') {
-        await discord.sendError(interaction, {
-          title: '❌ 再ロックに失敗',
-          description: '再ロック処理が中断されました。',
-        })
-      } else {
-        await discord.sendError(interaction, {
-          title: '❌ 再ロックに失敗',
-          description: `エラーが発生したため、再ロック処理に失敗しました。\n\nErrorName: ${(error as Error).name}\nErrorMessage: ${(error as Error).message}`,
-        })
+        logger.info(`⏹️ Auto Lock cancelled: ${guild.name} (${guild.id})`)
+        return
       }
+
+      logger.error('❌ Auto Lock Error', error as Error)
+      await discord.sendError(interaction, {
+        title: '❌ 再ロックに失敗',
+        description: `エラーが発生したため、再ロック処理に失敗しました。\n\nErrorName: ${(error as Error).name}\nErrorMessage: ${(error as Error).message}`,
+      })
     } finally {
+      this.release(id, abortController)
+    }
+  }
+
+  /**
+   * Removes the controller of a finished timer, unless a newer timer has
+   * already replaced it.
+   */
+  private release(id: string, abortController: AbortController): void {
+    if (this.lockController.get(id) === abortController) {
       this.lockController.delete(id)
     }
   }

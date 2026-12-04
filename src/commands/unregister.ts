@@ -8,6 +8,7 @@ import { BaseCommand, Permission } from '.'
 import { Discord } from '@/discord'
 import { Logger } from '@book000/node-utils'
 import { LockMoveChannelServer } from '@/server'
+import { AutoLockManager } from '@/manager/auto-lock-manager'
 
 /**
  * lock-move-channel unregister
@@ -57,6 +58,7 @@ export class UnregisterCommand implements BaseCommand {
 
     const server = new LockMoveChannelServer(interaction.guild)
     server.unregister()
+    AutoLockManager.instance.cancel(guild)
 
     logger.info(`✅ Unregistered guild: ${guild.name} (${guild.id})`)
     await discord.sendSuccess(interaction, {

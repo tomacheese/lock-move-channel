@@ -20,11 +20,10 @@ pnpm dev           # run with tsx watch
 pnpm start         # run with tsx
 pnpm lint          # prettier + eslint + tsc
 pnpm fix           # prettier + eslint auto-fix
+pnpm test          # vitest run with coverage (fails below the line-coverage floor)
 pnpm compile       # tsc -p .
 pnpm package       # clean -> compile -> ncc (output/)
 ```
-
-There are no tests.
 
 ## Architecture
 
@@ -35,6 +34,15 @@ There are no tests.
 - `src/events/`: Discord event handlers (`BaseDiscordEvent`).
 - `src/manager/`: singletons for moved channels, restore-in-progress state and the 5-minute auto re-lock.
 - `src/server.ts`: `LockMoveChannelServer`, per-guild state persisted as JSON.
+
+## Testing
+
+- Tests are `src/**/*.test.ts`, run by vitest through `src/vitest.config.ts` (the config lives in `src/` so tsconfig and ESLint cover it; the `@/` alias is set there).
+- Shared fakes (fake Discord wrapper, guild, channel, interaction, fake `node:timers/promises` timers, temp `BASE_SERVER_DIR`) are in `src/test-helpers.ts`.
+- Tests use no real token, guild or network.
+- A test that starts an `AutoLockManager` timer must mock `node:timers/promises` with `fakeTimers` and cancel the timer in cleanup.
+- The line-coverage floor is `coverage.thresholds.lines` in `src/vitest.config.ts`.
+- A bug fix should come with a regression test.
 
 ## Conventions and invariants
 

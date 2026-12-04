@@ -187,7 +187,9 @@ export class LockMoveChannelServer {
     }
 
     const files = fs.readdirSync(baseServerDirectory)
-    return files.map((file) => file.replace(/\.json$/, ''))
+    return files
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => file.replace(/\.json$/, ''))
   }
 
   private getNotifyChannelId(): string | null {

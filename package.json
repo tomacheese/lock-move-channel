@@ -27,13 +27,15 @@
     "compile": "tsc -p .",
     "clean": "rimraf dist output",
     "packing": "ncc build dist/main.js -o output",
-    "package": "run-s clean compile packing"
+    "package": "run-s clean compile packing",
+    "test": "vitest run --coverage --config src/vitest.config.ts"
   },
   "devDependencies": {
     "@book000/eslint-config": "1.17.18",
     "@book000/node-utils": "1.27.1",
     "@types/node": "26.6.11",
     "@vercel/ncc": "0.45.0",
+    "@vitest/coverage-v8": "5.1.2",
     "discord.js": "14.28.1",
     "eslint": "10.16.0",
     "npm-run-all2": "9.1.0",
@@ -41,7 +43,8 @@
     "rimraf": "6.1.4",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "typescript-json-schema": "0.68.0"
+    "typescript-json-schema": "0.68.0",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.25.1"
 }
