@@ -31,7 +31,7 @@
     "test": "vitest run --coverage --config src/vitest.config.ts"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.17.18",
+    "@book000/eslint-config": "1.18.7",
     "@book000/node-utils": "1.27.3",
     "@types/node": "26.6.11",
     "@vercel/ncc": "0.45.0",
