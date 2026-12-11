@@ -8,8 +8,8 @@ import {
   TextBasedChannel,
 } from 'discord.js'
 import { BaseCommand, Permission } from '.'
-import { LockMoveChannelServer } from '@/server'
-import { Discord } from '@/discord'
+import { LockMoveChannelServer } from '../server'
+import { Discord } from '../discord'
 import { Logger } from '@book000/node-utils'
 
 /**

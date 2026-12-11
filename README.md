@@ -44,8 +44,11 @@ Clone the repository, create a configuration file with reference to the [Configu
 
 ```bash
 pnpm install
+pnpm build
 pnpm start
 ```
+
+`pnpm start` runs the compiled `dist/main.js`, so run `pnpm build` first. `pnpm dev` runs the TypeScript sources directly with `tsx` for development.
 
 ## Configuration
 

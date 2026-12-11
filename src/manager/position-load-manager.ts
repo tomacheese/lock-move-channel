@@ -1,4 +1,4 @@
-import { LockMoveChannelServer } from '@/server'
+import { LockMoveChannelServer } from '../server'
 import {
   ChangedChannelPosition,
   MovedChannelManager,

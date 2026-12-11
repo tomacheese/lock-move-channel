@@ -1,8 +1,8 @@
-import { LockMoveChannelServer } from '@/server'
+import { LockMoveChannelServer } from '../server'
 import { BaseDiscordEvent } from '.'
 import { Logger } from '@book000/node-utils'
 import { APIEmbed, DMChannel, NonThreadGuildBasedChannel } from 'discord.js'
-import { MovedChannelManager } from '@/manager/moved-channel-manager'
+import { MovedChannelManager } from '../manager/moved-channel-manager'
 
 /**
  * On channel update:

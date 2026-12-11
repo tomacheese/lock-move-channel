@@ -16,13 +16,13 @@ A Discord bot that detects channel moves and automatically restores the saved or
 
 ```bash
 pnpm install       # install dependencies
-pnpm dev           # run with tsx watch
-pnpm start         # run with tsx
-pnpm lint          # prettier + eslint + tsc
+pnpm dev           # run with tsx watch (the only place TypeScript runs directly)
+pnpm build         # tsc -p tsconfig.build.json (emits dist/; excludes tests, src/test-helpers.ts and src/vitest.config.ts)
+pnpm start         # node dist/main.js (requires pnpm build first)
+pnpm clean         # rimraf dist
+pnpm lint          # prettier + eslint + tsc --noEmit
 pnpm fix           # prettier + eslint auto-fix
 pnpm test          # vitest run with coverage (fails below the line-coverage floor)
-pnpm compile       # tsc -p .
-pnpm package       # clean -> compile -> ncc (output/)
 ```
 
 ## Architecture
@@ -34,6 +34,7 @@ pnpm package       # clean -> compile -> ncc (output/)
 - `src/events/`: Discord event handlers (`BaseDiscordEvent`).
 - `src/manager/`: singletons for moved channels, restore-in-progress state and the 5-minute auto re-lock.
 - `src/server.ts`: `LockMoveChannelServer`, per-guild state persisted as JSON.
+- `tsconfig.build.json`: production build config used by `pnpm build`; it extends the base tsconfig and excludes tests and test-only files.
 
 ## Testing
 
@@ -47,6 +48,10 @@ pnpm package       # clean -> compile -> ncc (output/)
 ## Conventions and invariants
 
 - Never enable `skipLibCheck` to work around type errors.
+- Production sources under `src/` (non-test) must use relative imports, because `tsc` does not rewrite the `@/` alias; the alias is for tests only (via `src/vitest.config.ts` and tsconfig `paths`).
+- Runtime packages (`discord.js`, `@book000/node-utils`) belong in `dependencies`; everything else belongs in `devDependencies`.
+- The Docker image is multi-stage: it builds with `pnpm run build`, installs production dependencies only and runs `node dist/main.js` directly (no pnpm, `tsx`, `typescript` or TypeScript sources in the runner).
+- The pnpm tag of `ghcr.io/pnpm/pnpm` in the `Dockerfile` must equal `packageManager` in `package.json` (Renovate groups them).
 - If an existing message has a leading emoji, give new messages a single leading emoji too.
 - Document functions and interfaces with English docstrings.
 - Do not commit credentials. The Discord token lives in `data/config.json`; do not log it or other sensitive data.

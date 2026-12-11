@@ -2,7 +2,7 @@ import { ChatInputCommandInteraction, Guild } from 'discord.js'
 import { setTimeout } from 'node:timers/promises'
 import { LockMoveChannelServer } from '../server'
 import { Logger } from '@book000/node-utils'
-import { Discord } from '@/discord'
+import { Discord } from '../discord'
 
 /**
  * Manages the automatic re-lock timer (a fixed delay after unlock).
