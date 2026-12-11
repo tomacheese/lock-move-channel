@@ -18,5 +18,6 @@ Development rules, commands and architecture are in `AGENTS.md`; do not duplicat
 ## Known patterns (do not flag)
 
 - There are no tests; absence of tests alone is not blocking.
-- Running directly with `tsx` is the intended way; a missing build output in development is not a defect.
+- `pnpm dev` runs the TypeScript sources with `tsx`; `pnpm start` and the Docker image run the compiled `dist/main.js`, so a missing `dist` before `pnpm build` is not a defect.
+- Non-test sources use relative imports because `tsc` does not rewrite the `@/` alias; `@/` is for tests only.
 - `Logger` / `ConfigFramework` from `@book000/node-utils` are the intended logging/config approach.

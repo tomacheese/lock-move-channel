@@ -1,4 +1,4 @@
-import { LockMoveChannelServer } from '@/server'
+import { LockMoveChannelServer } from '../server'
 import { BaseDiscordEvent } from '.'
 import { Logger } from '@book000/node-utils'
 

@@ -5,9 +5,9 @@ import {
   SlashCommandSubcommandBuilder,
 } from 'discord.js'
 import { BaseCommand, Permission } from '.'
-import { Discord } from '@/discord'
+import { Discord } from '../discord'
 import { Logger } from '@book000/node-utils'
-import { LockMoveChannelServer } from '@/server'
+import { LockMoveChannelServer } from '../server'
 
 export class SaveCommand implements BaseCommand {
   definition():

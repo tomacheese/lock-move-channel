@@ -1,4 +1,4 @@
-import { Discord } from '@/discord'
+import { Discord } from '../discord'
 import {
   BaseGuild,
   ChatInputCommandInteraction,

@@ -1,4 +1,4 @@
-import { Discord } from '@/discord'
+import { Discord } from '../discord'
 import { ClientEvents } from 'discord.js'
 import { Logger } from '@book000/node-utils'
 

@@ -5,10 +5,10 @@ import {
   SlashCommandSubcommandBuilder,
 } from 'discord.js'
 import { BaseCommand, Permission } from '.'
-import { Discord } from '@/discord'
+import { Discord } from '../discord'
 import { Logger } from '@book000/node-utils'
-import { LockMoveChannelServer } from '@/server'
-import { AutoLockManager } from '@/manager/auto-lock-manager'
+import { LockMoveChannelServer } from '../server'
+import { AutoLockManager } from '../manager/auto-lock-manager'
 
 /**
  * lock-move-channel unlock
