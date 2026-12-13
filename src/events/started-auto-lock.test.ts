@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { StartedAutoLockEvent } from '@/events/started-auto-lock'
-import { LockMoveChannelServer } from '@/server'
-import { makeChannel, makeGuild, useTempServerDirectory } from '@/test-helpers'
-import type { Discord } from '@/discord'
+import { StartedAutoLockEvent } from '#/events/started-auto-lock'
+import { LockMoveChannelServer } from '#/server'
+import { makeChannel, makeGuild, useTempServerDirectory } from '#/test-helpers'
+import type { Discord } from '#/discord'
 
 describe('StartedAutoLockEvent', () => {
   let directory: string

@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { RegisterCommand } from '@/commands/register'
-import { LockMoveChannelServer } from '@/server'
+import { RegisterCommand } from '#/commands/register'
+import { LockMoveChannelServer } from '#/server'
 import {
   makeChannel,
   makeDiscord,
   makeGuild,
   makeInteraction,
   useTempServerDirectory,
-} from '@/test-helpers'
+} from '#/test-helpers'
 
 function textChannel(id: string) {
   return {

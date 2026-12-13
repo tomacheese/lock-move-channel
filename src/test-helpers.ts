@@ -4,7 +4,7 @@ import path from 'node:path'
 import { vi } from 'vitest'
 import { Collection } from 'discord.js'
 import type { ChatInputCommandInteraction, Guild } from 'discord.js'
-import type { Discord } from '@/discord'
+import type { Discord } from '#/discord'
 
 export interface FakeChannel {
   id: string

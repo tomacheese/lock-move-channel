@@ -38,7 +38,7 @@ pnpm test          # vitest run with coverage (fails below the line-coverage flo
 
 ## Testing
 
-- Tests are `src/**/*.test.ts`, run by vitest through `src/vitest.config.ts` (the config lives in `src/` so tsconfig and ESLint cover it; the `@/` alias is set there).
+- Tests are `src/**/*.test.ts`, run by vitest through `src/vitest.config.ts` (the config lives in `src/` so tsconfig and ESLint cover it; the `#/` alias is set there).
 - Shared fakes (fake Discord wrapper, guild, channel, interaction, fake `node:timers/promises` timers, temp `BASE_SERVER_DIR`) are in `src/test-helpers.ts`.
 - Tests use no real token, guild or network.
 - A test that starts an `AutoLockManager` timer must mock `node:timers/promises` with `fakeTimers` and cancel the timer in cleanup.
@@ -48,7 +48,7 @@ pnpm test          # vitest run with coverage (fails below the line-coverage flo
 ## Conventions and invariants
 
 - Never enable `skipLibCheck` to work around type errors.
-- Production sources under `src/` (non-test) must use relative imports, because `tsc` does not rewrite the `@/` alias; the alias is for tests only (via `src/vitest.config.ts` and tsconfig `paths`).
+- Cross-directory imports in all sources under `src/` (production and test) use the `#/...` form (`./` for same-directory imports). `tsc` does not rewrite specifiers, so Node resolves `#/` at runtime through `imports` in `package.json` (`#/*` -> `./dist/*.js`; the `.js` is required because Node does not probe extensions for `imports` targets); tsconfig `paths` (`#/*` -> `./src/*`) serves `tsc`, and the alias in `src/vitest.config.ts` serves tests. Do not write `.js` extensions in import statements and do not add a runtime resolver package (such as `tsconfig-paths`).
 - Runtime packages (`discord.js`, `@book000/node-utils`) belong in `dependencies`; everything else belongs in `devDependencies`.
 - The Docker image is multi-stage: it builds with `pnpm run build`, installs production dependencies only and runs `node dist/main.js` directly (no pnpm, `tsx`, `typescript` or TypeScript sources in the runner).
 - The pnpm tag of `ghcr.io/pnpm/pnpm` in the `Dockerfile` must equal `packageManager` in `package.json` (Renovate groups them).

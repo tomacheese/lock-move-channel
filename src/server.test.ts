@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { LockMoveChannelServer } from '@/server'
-import { makeChannel, makeGuild, useTempServerDirectory } from '@/test-helpers'
+import { LockMoveChannelServer } from '#/server'
+import { makeChannel, makeGuild, useTempServerDirectory } from '#/test-helpers'
 
 describe('LockMoveChannelServer', () => {
   let directory: string

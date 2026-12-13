@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { MovedChannelManager } from '@/manager/moved-channel-manager'
-import { makeChannel, makeGuild } from '@/test-helpers'
+import { MovedChannelManager } from '#/manager/moved-channel-manager'
+import { makeChannel, makeGuild } from '#/test-helpers'
 
 describe('MovedChannelManager', () => {
   const manager = MovedChannelManager.instance

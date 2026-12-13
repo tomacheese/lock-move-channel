@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { PositionLoadManager } from '@/manager/position-load-manager'
-import { LockMoveChannelServer } from '@/server'
-import { makeChannel, makeGuild, useTempServerDirectory } from '@/test-helpers'
+import { PositionLoadManager } from '#/manager/position-load-manager'
+import { LockMoveChannelServer } from '#/server'
+import { makeChannel, makeGuild, useTempServerDirectory } from '#/test-helpers'
 
 describe('PositionLoadManager', () => {
   let cleanup: () => void

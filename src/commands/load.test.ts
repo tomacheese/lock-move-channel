@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { LoadCommand } from '@/commands/load'
-import { LockMoveChannelServer } from '@/server'
+import { LoadCommand } from '#/commands/load'
+import { LockMoveChannelServer } from '#/server'
 import {
   makeAbortError,
   makeChannel,
@@ -8,7 +8,7 @@ import {
   makeGuild,
   makeInteraction,
   useTempServerDirectory,
-} from '@/test-helpers'
+} from '#/test-helpers'
 
 describe('LoadCommand', () => {
   let cleanup: () => void

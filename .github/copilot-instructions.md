@@ -19,5 +19,5 @@ Development rules, commands and architecture are in `AGENTS.md`; do not duplicat
 
 - There are no tests; absence of tests alone is not blocking.
 - `pnpm dev` runs the TypeScript sources with `tsx`; `pnpm start` and the Docker image run the compiled `dist/main.js`, so a missing `dist` before `pnpm build` is not a defect.
-- Non-test sources use relative imports because `tsc` does not rewrite the `@/` alias; `@/` is for tests only.
+- All sources use `#/...` for cross-directory imports (`./` for same-directory), resolved at runtime by `imports` in `package.json`; do not write `.js` extensions in import statements.
 - `Logger` / `ConfigFramework` from `@book000/node-utils` are the intended logging/config approach.
