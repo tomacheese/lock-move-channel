@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { UnlockCommand } from '@/commands/unlock'
-import { AutoLockManager } from '@/manager/auto-lock-manager'
-import { LockMoveChannelServer } from '@/server'
+import { UnlockCommand } from '#/commands/unlock'
+import { AutoLockManager } from '#/manager/auto-lock-manager'
+import { LockMoveChannelServer } from '#/server'
 import {
   fakeTimers,
   makeChannel,
@@ -9,10 +9,10 @@ import {
   makeGuild,
   makeInteraction,
   useTempServerDirectory,
-} from '@/test-helpers'
+} from '#/test-helpers'
 
 vi.mock('node:timers/promises', async () => {
-  const { fakeTimers } = await import('@/test-helpers')
+  const { fakeTimers } = await import('#/test-helpers')
   return { setTimeout: fakeTimers.setTimeout }
 })
 

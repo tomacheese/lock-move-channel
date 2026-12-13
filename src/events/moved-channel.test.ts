@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MovedChannelEvent } from '@/events/moved-channel'
-import { MovedChannelManager } from '@/manager/moved-channel-manager'
-import { LockMoveChannelServer } from '@/server'
+import { MovedChannelEvent } from '#/events/moved-channel'
+import { MovedChannelManager } from '#/manager/moved-channel-manager'
+import { LockMoveChannelServer } from '#/server'
 import {
   makeAbortError,
   makeChannel,
   makeGuild,
   useTempServerDirectory,
-} from '@/test-helpers'
-import type { FakeChannel } from '@/test-helpers'
-import type { Discord } from '@/discord'
+} from '#/test-helpers'
+import type { FakeChannel } from '#/test-helpers'
+import type { Discord } from '#/discord'
 
 function snapshot(
   channel: FakeChannel,

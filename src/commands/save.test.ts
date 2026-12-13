@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { SaveCommand } from '@/commands/save'
-import { LockMoveChannelServer } from '@/server'
+import { SaveCommand } from '#/commands/save'
+import { LockMoveChannelServer } from '#/server'
 import {
   makeChannel,
   makeDiscord,
   makeGuild,
   makeInteraction,
   useTempServerDirectory,
-} from '@/test-helpers'
+} from '#/test-helpers'
 
 describe('SaveCommand', () => {
   let cleanup: () => void
